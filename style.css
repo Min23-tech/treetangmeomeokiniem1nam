@@ -1,0 +1,55 @@
+a:link{
+    color:green;
+    background-color: transparent;
+}
+a:visited{
+    color: rgb(214, 28, 59);
+    background-color: transparent;
+}
+a:hover{
+    color:rgb(0, 68, 255);
+    background-color: transparent;
+    text-decoration: none;
+}
+a:active{
+    color:yellow;
+    background-color: transparent;
+    /*text-decoration: underline;*/
+}
+/* table, th, td{
+    /*border: 1px solid black;*/
+    /* border-collapse:collapse; }*/  
+th,td{
+    background-color: rgba(26, 203, 247, 0.863);
+    /* border-style:double; */
+    border-color:red;
+}
+h1#p{color:redit;}
+#para1{
+    text-align:center;
+    color:red;
+}
+/* cấy ni là dùng cho id */
+.para2{
+    text-align: right;
+    color:green;
+}
+/* cấy ni là class */
+h.tenlop{
+    font-size: large;
+    border-style: dashed;
+    border-color:rgb(89, 0, 255);
+    color:darkgoldenrod;
+    background-color:aquamarine;
+}
+/* dùng cho 1 thẻ thuộc 1 class, ở đây là thẻ h của class tenlop */
+h.tenlop2{
+    color:blueviolet;
+    padding-top: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    padding-left: 20px;
+}
+.image-style img{
+    max-width:25%;
+}

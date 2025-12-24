@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Meomeo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Dancing+Script:wght@700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000000;
+            color: #d4af37; /* Màu vàng kim loại */
+            font-family: 'Cinzel', serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Hiệu ứng đom đóm nền */
+        .firefly {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background-color: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #fff, 0 0 20px #eebb66;
+            animation: float 10s infinite linear;
+            opacity: 0;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Container chính */
+        .container {
+            z-index: 10;
+            background: rgba(20, 20, 20, 0.8);
+            padding: 40px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+            max-width: 90%;
+            width: 400px;
+            backdrop-filter: blur(5px);
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #fff, #eebb66);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            border-bottom: 1px solid #d4af37;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .guide-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            text-align: left;
+        }
+
+        .guide-item {
+            margin-bottom: 20px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            animation: fadeIn 0.8s forwards;
+        }
+
+        /* Animation xuất hiện lần lượt */
+        .guide-item:nth-child(1) { animation-delay: 0.2s; }
+        .guide-item:nth-child(2) { animation-delay: 0.6s; }
+        .guide-item:nth-child(3) { animation-delay: 1.0s; }
+        .guide-item:nth-child(4) { animation-delay: 1.4s; }
+        .guide-item:nth-child(5) { animation-delay: 1.6s; }
+
+        .icon {
+            font-size: 24px;
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+        }
+
+        .desc {
+            color: #e0e0e0;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 14px;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: #d4af37;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* Nút bấm đỏ */
+        .start-btn {
+            margin-top: 40px;
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #009914; /* Đỏ đậm */
+            color: #fff;
+            border: 1px solid #33ffb4;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            font-family: 'Dancing Script', cursive; /* Font chữ mềm mại */
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(153, 0, 0, 0.6);
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+
+        .start-btn:hover {
+            background-color: #0ab9e9;
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(204, 0, 0, 0.8);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(153, 0, 0, 0.7); } 70% { box-shadow: 0 0 0 10px rgba(153, 0, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(153, 0, 0, 0); } }
+
+        /* --- STYLES CHO NÚT NHẠC VÀ HƯỚNG DẪN --- */
+        .music-control-wrapper {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .music-hint {
+            color: #fff;
+            font-family: 'Dancing Script', cursive;
+            font-size: 18px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px #d4af37;
+            animation: bounce 1s infinite alternate;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .arrow-down {
+            font-size: 20px;
+            color: #d4af37;
+            margin-top: 5px;
+        }
+
+        .music-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid #d4af37;
+            background: rgba(0, 0, 0, 0.6);
+            color: #d4af37;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
+            animation: pulse-gold 2s infinite;
+        }
+
+        .music-btn:hover {
+            background: #d4af37;
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        .music-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @keyframes pulse-gold { 0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(212, 175, 55, 0); } 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); } }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+    </style>
+</head>
+<body>
+
+    <!-- TRÌNH PHÁT NHẠC -->
+    <!-- loop: Tự động phát lại khi hết bài -->
+    <!-- autoplay: Cố gắng tự động phát -->
+    <audio id="bg-music" loop>
+        <source src="./yapapa.mp3" type="audio/mpeg">
+    </audio>
+    <!-- Tạo sao bay nền -->
+    <script>
+        for(let i=0; i<1000; i++){
+            let div = document.createElement('div');
+            div.className = 'firefly';
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.animationDuration = (5 + Math.random() * 10) + 's';
+            div.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(div);
+        }
+    </script>
+
+    <div class="container">
+        <h1>HƯỚNG DẪN SỬ DỤNG CÂY THÔNG CHO MEOMEO YÊU</h1>
+        
+        <ul class="guide-list">
+            <li class="guide-item">
+                <span class="icon">✊</span>
+                <div>
+                    <span class="highlight">Bé nắm tay</span><br>
+                    <span class="desc">Để xem cây thông lấp lánh</span>
+                </div>
+            </li>
+            <li class="guide-item">
+                <span class="icon">🖐</span>
+                <div>
+                    <span class="highlight">Bé dang tay</span><br>
+                    <span class="desc">Bung lụa để ngắm toàn bộ cây thông phân rã</span>
+                </div>
+            </li>
+            <li class="guide-item">
+                <span class="icon">🫸</span>
+                <div>
+                    <span class="highlight">Bé di chuyển tay sang 2 bên</span><br>
+                    <span class="desc">Để xem cây thông phân rã di chuyển</span>
+                </div>
+            </li>
+            <li class="guide-item">
+                <span class="icon">👌</span>
+                <div>
+                    <span class="highlight">Bé kí hiệu OK</span><br>
+                    <span class="desc">Phóng to ảnh (xem kỹ ảnh ạ)</span>
+                </div>
+            </li>
+            <li class="guide-item">
+                <span class="icon">👆</span>
+                <div>
+                    <span class="highlight">Bé bấm vào nút nhạc ở góc dưới cùng bên phải màn hình</span><br>
+                    <span class="desc">Để bật/tắt nhạc nếu bé muốn</span>
+                </div>
+            </li>
+            <span class = "desc" style = "color:rgb(22, 213, 230)">
+                Bé chú ý nhớ bật tiếng để nghe nhạc và chỉ sử dụng 1 tay để điều khiển ạa 🐼😘
+            <span>
+        </ul>
+
+        <!-- Link tới trang chính index.html -->
+        <a href="./main.html" class="start-btn">Bấm vào đây đi meomeo ❤️</a>
+    </div>
+    <!-- NÚT ĐIỀU KHIỂN NHẠC GÓC DƯỚI PHẢI -->
+    <div class="music-control-wrapper">
+        <div class="music-hint" id="music-hint-text">
+            <span>Ấn cái này đi ạ</span>
+            <span class="arrow-down">⬇</span>
+        </div>
+        <button id="toggle-music-btn" class="music-btn" title="Bật/Tắt nhạc">
+            <!-- Icon Loa (Mặc định là tắt hoặc bật tùy trạng thái) -->
+            <svg id="icon-on" style="display:none;" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <svg id="icon-off" viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+        </button>
+    </div>
+    <!-- SCRIPT TẠO SAO VÀ XỬ LÝ NHẠC -->
+    <script>
+        // Tạo sao bay (Firefly effect)
+        for(let i=0; i<20; i++){
+            let div = document.createElement('div');
+            div.className = 'firefly';
+            div.style.left = Math.random() * 100 + 'vw';
+            div.style.animationDuration = (5 + Math.random() * 10) + 's';
+            div.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(div);
+        }
+
+        // Xử lý nhạc và nút bấm
+        document.addEventListener('DOMContentLoaded', function() {
+            var audio = document.getElementById("bg-music");
+            var toggleBtn = document.getElementById("toggle-music-btn");
+            var iconOn = document.getElementById("icon-on");
+            var iconOff = document.getElementById("icon-off");
+            var hintText = document.getElementById("music-hint-text");
+            var isPlaying = false;
+
+            audio.volume = 0.3;
+
+            // Hàm cập nhật icon
+            function updateIcon(playing) {
+                if (playing) {
+                    iconOn.style.display = 'block';
+                    iconOff.style.display = 'none';
+                    // Ẩn dòng chữ nhắc nhở khi đã bật nhạc
+                    hintText.classList.add('hidden');
+                } else {
+                    iconOn.style.display = 'none';
+                    iconOff.style.display = 'block';
+                }
+            }
+
+           
+
+            // Xử lý nút bấm
+            toggleBtn.addEventListener('click', function() {
+                if (isPlaying) {
+                    audio.pause();
+                    isPlaying = false;
+                } else {
+                    audio.play();
+                    isPlaying = true;
+                }
+                updateIcon(isPlaying);
+            });
+        });
+    </script>
+
+</body>
+</html>

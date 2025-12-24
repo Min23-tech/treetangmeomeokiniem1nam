@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Em - Giáng Sinh & Kỷ Niệm 1 Năm</title>
+    
+    <!-- 1. Thư viện Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. Font chữ (Giữ lại Dancing Script cho vibe thư tình) -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <!-- 3. Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'sage-light': '#a7c957', 
+                        'sage-dark': '#386641',
+                        'xmas-red': '#bc4749',
+                        'cream': '#f2e8cf',
+                        'gold': '#ffb703',
+                        'glass': 'rgba(255, 255, 255, 0.9)',
+                        'night-bg': '#08121a', 
+                    },
+                    fontFamily: {
+                        'hand': ['Dancing Script', 'cursive'],
+                        'body': ['Quicksand', 'sans-serif'],
+                    },
+                    animation: {
+                        'twinkle': 'twinkle 2s infinite',
+                        'glow': 'glow 1.8s infinite alternate',
+                        'heartbeat': 'heartbeat 1.3s infinite',
+                        'float': 'float 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        twinkle: {
+                            '0%, 100%': { opacity: 1, transform: 'scale(1)' },
+                            '50%': { opacity: 0.4, transform: 'scale(0.85)' },
+                        },
+                        glow: {
+                            'from': { filter: 'drop-shadow(0 0 5px rgba(255,255,255,0.3))' },
+                            'to': { filter: 'drop-shadow(0 0 15px rgba(255,255,255,0.6))' }
+                        },
+                        heartbeat: {
+                            '0%': { transform: 'scale(1)' },
+                            '14%': { transform: 'scale(1.15)' },
+                            '28%': { transform: 'scale(1)' },
+                            '42%': { transform: 'scale(1.15)' },
+                            '70%': { transform: 'scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #f2e8cf; overflow-x: hidden; }
+
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 1s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- TRÁI TIM CSS --- */
+        .css-heart {
+            position: relative;
+            width: 100px;
+            height: 90px;
+            margin: 30px auto;
+            animation: heartbeat-custom 1.2s infinite ease-in-out;
+            filter: drop-shadow(0 0 15px rgba(255, 20, 20, 0.8)); 
+        }
+        .css-heart::before,
+        .css-heart::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            width: 50px;
+            height: 80px;
+            border-radius: 50px 50px 0 0;
+            background: radial-gradient(circle at 30% 30%, #ff5e5e, #d60000);
+        }
+        .css-heart::before { left: 50px; transform: rotate(-45deg); transform-origin: 0 100%; }
+        .css-heart::after { left: 0; transform: rotate(45deg); transform-origin: 100% 100%; }
+
+        @keyframes heartbeat-custom {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- HIỆU ỨNG TUYẾT RƠI --- */
+        .snowflake {
+            position: fixed; top: -20px; color: white; font-size: 1.2em;
+            text-shadow: 0 0 5px rgba(0,0,0,0.4); 
+            z-index: 9999; pointer-events: none; animation: snowfall linear forwards;
+        }
+        @keyframes snowfall { to { transform: translateY(105vh) rotate(360deg); } }
+
+        /* --- CÂY THÔNG STAGE --- */
+        .tree-stage {
+            position: relative;
+            width: 100%; height: 800px;
+            background: linear-gradient(180deg, #08121a 0%, #0f2c3a 100%);
+            overflow: hidden;
+            display: flex; align-items: center; justify-content: center;
+        }
+        #snowCanvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .tree-svg { height: 90%; width: auto; max-width: 100%; overflow: visible; transform-origin: 50% 100%; z-index: 10; filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5)); }
+        
+        .star { transform-origin: center center; animation: glow 1.8s infinite alternate; }
+        .orn { cursor: pointer; transition: none; }
+        .orn:hover { filter: brightness(1.3); }
+        .light { animation: twinkle 2s infinite ease-in-out both; }
+        .light.delay-1 { animation-delay: 0.2s; }
+        .light.delay-2 { animation-delay: 0.5s; }
+        .light.delay-3 { animation-delay: 0.9s; }
+
+        /* Modal */
+        .modal { display: none; position: fixed; z-index: 999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); backdrop-filter: blur(8px); align-items: center; justify-content: center; }
+        .modal-content { background-color: #fff; padding: 20px; border-radius: 20px; max-width: 90%; width: 500px; text-align: center; position: relative; animation: zoomIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        @keyframes zoomIn { from {transform: scale(0.5); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+        
+        .close-btn { position: absolute; top: -15px; right: -15px; background-color: #bc4749; color: white; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3); border: 2px solid white; transition: transform 0.2s; z-index: 100; }
+        .close-btn:hover { transform: scale(1.1); background-color: #d90429; }
+
+    </style>
+</head>
+<body class="font-body text-gray-700 antialiased pt-16">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="fixed top-0 left-0 w-full bg-glass backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#" class="font-hand text-2xl text-sage-dark font-bold">Meomeo Christmas 🎄🐻🐼💕</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="#hero" class="hover:text-xmas-red transition font-bold">Meomeo</a>
+                <a href="#timer" class="hover:text-xmas-red transition font-bold">Gấu trúc</a>
+                <a href="#tree" class="hover:text-xmas-red transition font-bold">Bae</a>
+                <a href="#video" class="hover:text-xmas-red transition font-bold">Darling</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Nút Nhạc -->
+    <div class="fixed bottom-5 right-5 z-50">
+        <button id="musicBtn" class="bg-xmas-red text-white w-14 h-14 rounded-full shadow-xl flex items-center justify-center hover:scale-110 transition animate-spin-slow border-4 border-white">
+            <i class="fas fa-music text-xl"></i>
+        </button>
+        <audio id="bgMusic" loop>
+            <source src="./nhac.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- PHẦN 1: HERO -->
+    <section id="hero" class="h-screen flex flex-col justify-center items-center text-center relative bg-gradient-to-b from-sage-light to-cream">
+        <div class="reveal active z-10 p-5">
+            <h1 class="font-hand text-5xl md:text-9xl text-sage-dark mb-4 drop-shadow-sm">Happy Happy</h1>
+            <h2 class="font-hand text-3xl md:text-8xl text-xmas-red mb-6">Our 1st Anniversary 🐼🐻🧸</h2>
+            <p class="text-xl md:text-6xl text-gray-700 mb-8 font-bold">25/12/2024 - 25/12/2025 ❤️</p>
+        </div>
+    </section>
+
+    <!-- PHẦN 2: ĐẾM NGÀY YÊU (Real-time) -->
+    <section id="timer" class="py-20 bg-white relative">
+        <div class="reveal container mx-auto text-center px-4">
+            <h2 class="font-hand text-5xl text-sage-dark mb-12">We are together for...</h2>
+            
+            <div class="css-heart"></div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto mt-10">
+                <div class="bg-sage-light p-6 rounded-3xl shadow-xl border-4 border-white">
+                    <span id="days" class="block text-5xl font-bold text-white mb-1">0</span>
+                    <span class="text-white font-bold uppercase text-sm">Days</span>
+                </div>
+                <div class="bg-xmas-red p-6 rounded-3xl shadow-xl border-4 border-white">
+                    <span id="hours" class="block text-5xl font-bold text-white mb-1">0</span>
+                    <span class="text-white font-bold uppercase text-sm">Hours</span>
+                </div>
+                <div class="bg-sage-light p-6 rounded-3xl shadow-xl border-4 border-white">
+                    <span id="minutes" class="block text-5xl font-bold text-white mb-1">0</span>
+                    <span class="text-white font-bold uppercase text-sm">Minutes</span>
+                </div>
+                <div class="bg-xmas-red p-6 rounded-3xl shadow-xl border-4 border-white">
+                    <span id="seconds" class="block text-5xl font-bold text-white mb-1">0</span>
+                    <span class="text-white font-bold uppercase text-sm">Seconds</span>
+                </div>
+            </div>
+            
+            <p class="mt-8 text-gray-500 italic text-lg">Tính từ ngày 25/12/2024</p>
+        </div>
+    </section>
+
+    <!-- PHẦN 3: CÂY THÔNG 3D SVG (NIGHT MODE + THƯ TÌNH) -->
+    <section id="tree" class="tree-stage">
+        <!-- Canvas tuyết rơi 2 -->
+
+        <!-- LÁ THƯ BÊN TRÁI -->
+        <div class="absolute left-[5%] top-[9%] md:w-[29%] hidden md:block z-20 text-right animate-float" style="animation-delay: 0s;">
+            <h3 class="font-hand text-4xl text-sage-light mb-4 drop-shadow-md">Gửi em Gấu - cục kim cương anh quý nhất trên đời,</h3>
+            <p class="font-body text-white text-lg leading-relaxed opacity-90 drop-shadow-sm text-justify" style="text-align-last: left;">
+                Đúng 0h ngày 25/12/2024, anh và Meomeo cùng đi từ nhà thờ về, anh chở Meomeo từ nhà thờ về đến nhà văn hoá gần nhà và tỏ tình Meomeo, mặc dù bối cảnh lời tỏ tình hông 
+                lãng mạn và đầy đủ như trong phim (hehe tỏ tình lần 2 nữa), nhưng mà nó là 1 ký ức in sâu trong trái tim của anh, là lần đầu biết rung động, lần đầu 
+                biết yêu, lần đầu muốn được chăm sóc và muốn đồng hành cùng ai đó. Kể từ hôm đó, chúng mình chính thức là người yêu của nhau, là mối tình đầu của nhau, hông phải mập mờ sau
+                6 tháng dài đằng đẵng nữa. Meomeo ạ, anh biết được một câu như thế này: "Hãy sống như chiếc lá, cứ việc xanh mà thôi. Không bận tâm hoa nở. Rồi nghĩ mình thiệt thòi. Điều người ta đang 
+                có, chưa chắc là mình cần. Thế sao phải so, sao mình chưa như họ. Việc của hoa là nở, việc của lá là xanh. Và trái tim còn thở, đã là một phước lành". 
+            </p>
+            <h5 class="font-hand text-3xl text-sage-light drop-shadow-md text-left">Anh cất em ở trong tim rồi nên hông quên đc đâu hehee</h5>
+        </div>
+
+        <!-- LÁ THƯ BÊN PHẢI -->
+        <div class="absolute right-[5%] top-[8%] md:w-[28%] hidden md:block z-20 text-left animate-float" style="animation-delay: 1.5s;">
+            <p class="font-body text-white text-lg leading-relaxed opacity-90 drop-shadow-sm text-justify mb-4">
+                Chúng ta bên nhau 
+                chính thức đã được tròn 1 năm và bên nhau không chính thức đã được hơn 2 năm, đã trải qua vô số thăng trầm trong chuyện tình cảm, đã đau khổ, đã buồn rầu, đã chia tay mấy lần, đã 
+                nghĩ xấu đối phương, có nhiều lúc còn hối hận vì đã yêu người ấy! Nhưng, mình cũng đã từng rất hạnh phúc, rất nũng nịu, cảm thấy đối phương an toàn nhất, và rất yêu đối phương của mình:P 
+                Những cảm xúc vui ấy sẽ luôn xuất hiện bất chợt, lúc cái này cái kia, mỗi khi nhớ về em, nhớ về thành phố Vinh, nhớ về KC.
+                 Tưởng rằng mình sẽ phải đứa nam đứa bắc, nhưng cuối cùng anh và em lại ở cùng một thành phố, lại cùng 1 quận nữa chơ:>
+                Anh nghĩ là, chắc là duyên phận se duyên bảo mình phải tiếp tục với người ấy tiếp rồi hông thoát được đâu:)) Vì vậy, nên là mình tiếp tục cố gắng đồng hành hơn nữa được hông ạ, để mọi người có thể nhớ đến cặp đôi 
+                <i>trai tài gái giỏi</i> nam UET nữ FTU ạaaaaaaaaaaaaaaa
+            </p>
+            <h5 class="font-hand text-3xl text-sage-light drop-shadow-md text-left">Từ Nguyễn Nhật Minh aka người yêu thương chiều em nhất trên đờiiiiiii</h5>
+        </div>
+
+        <!-- SVG Tree (Giữ nguyên) -->
+        <svg class="tree-svg" viewBox="0 0 420 640" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#6dd08a"/>
+                    <stop offset="60%" stop-color="#1f6b3a"/>
+                    <stop offset="100%" stop-color="#0b3b17"/>
+                </linearGradient>
+                <linearGradient id="g2" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#9be6a7" stop-opacity=".9"/>
+                    <stop offset="100%" stop-color="#1b7a3e" stop-opacity=".95"/>
+                </linearGradient>
+                <filter id="softShadow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="10" result="b"/>
+                    <feOffset dx="0" dy="12"/>
+                    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+            </defs>
+
+            <!-- Ngôi sao -->
+            <g transform="translate(210,30)" class="star">
+                <polygon points="0,-24 6,-6 24,-6 9,6 14,24 0,12 -14,24 -9,6 -24,-6 -6,-6" fill="url(#g1)" transform="scale(1.2)" stroke="#ffd700" stroke-width="2"/>
+            </g>
+
+            <!-- Các tầng lá cây -->
+            <g filter="url(#softShadow)">
+                <path d="M210 80 L150 150 L190 150 L130 220 L200 210 L120 300 L210 260 L300 300 L220 210 L290 220 L230 150 L270 150 Z" fill="url(#g1)"/>
+                <path d="M210 150 L120 240 L170 240 L90 320 L220 300 L80 420 L210 360 L340 420 L260 300 L300 240 L230 240 Z" fill="url(#g2)" opacity="0.98"/>
+                <path d="M210 260 L60 380 L140 380 L40 500 L210 420 L380 500 L280 380 L360 380 Z" fill="#0c4a22"/>
+            </g>
+
+            <!-- Thân cây -->
+            <rect x="180" y="420" width="60" height="90" rx="10" fill="#5a3326" class="trunk" />
+
+            <!-- Quả châu (Ornaments) -->
+            <g id="ornaments">
+                <circle class="orn" onclick="openGallery('img1')" cx="210" cy="170" r="14" fill="#ffd166" stroke="#fff7d9" stroke-width="2"/>
+                <circle class="orn light delay-1" onclick="openGallery('img2')" cx="175" cy="230" r="12" fill="#cf2b2b" stroke="#fff2f2" stroke-width="1.8"/>
+                <circle class="orn light delay-2" onclick="openGallery('img3')" cx="250" cy="240" r="11" fill="#3aa0ff" stroke="#e8f7ff" stroke-width="1.6"/>
+                <circle class="orn" onclick="openGallery('img4')" cx="140" cy="320" r="16" fill="#ff9b9b" stroke="#fff3f3" stroke-width="2"/>
+                <circle class="orn light delay-3" onclick="openGallery('img5')" cx="270" cy="330" r="13" fill="#ffd166" stroke="#fff8db" stroke-width="1.6"/>
+                <circle class="orn" onclick="openGallery('img6')" cx="200" cy="380" r="15" fill="#a9e3ff" stroke="#f2fbff" stroke-width="1.8"/>
+            </g>
+
+            <g opacity="0.12">
+                <path d="M210 110 L170 150 M210 150 L180 190 M210 210 L160 260 M210 270 L150 320 M210 360 L170 410" stroke="#ffffff" stroke-linecap="round" stroke-width="2"/>
+            </g>
+        </svg>
+    </section>
+
+    <!-- MODAL POPUP -->
+    <div id="imageModal" class="modal" onclick="closeGallery(event)">
+        <div class="modal-content relative bg-white border-4 border-sage-dark">
+            <div class="close-btn" onclick="document.getElementById('imageModal').style.display='none'; event.stopPropagation();">
+                &times;
+            </div>
+            <div class="p-2 bg-cream rounded-lg mb-4 transform rotate-1 shadow-sm">
+                <img id="modalImg" src="" class="w-full h-[580px] object-cover rounded-lg">
+            </div>
+            <h3 id="modalTitle" class="font-hand text-4xl text-sage-dark mb-3">Tiêu đề</h3>
+            <p id="modalDesc" class="text-gray-600 font-body text-lg leading-relaxed px-4">Nội dung...</p>
+            <!-- <div class="css-heart" style="transform: scale(0.5); margin: 0 auto;"></div> -->
+        </div>
+    </div>
+
+    <!-- PHẦN 4: VIDEO -->
+    <section id="video" class="py-20 bg-white">
+        <div class="reveal container mx-auto px-4 max-w-4xl text-center">
+            <div class="bg-cream border-2 border-dashed border-xmas-red p-10 rounded-[3rem] relative mb-12 shadow-xl">
+                <p class="text-3xl italic text-white-700 font-body leading-loose">
+                    Không chỉ website này, anh đồng thời tạo thêm 1 món quà to to cho bé Minh nhà anh nữa ạ, em ấn vào nút nào để 
+                    nhận quà ạaaaaaaa.
+                </p>
+            </div>
+            
+        </div>
+    </section>
+<div style="
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin: 60px 0;
+">
+  <button
+    onclick="window.location.href='./intro.html'"
+    style="
+      background-color: #04AA6D;
+      border: none;
+      color: rgb(255, 255, 255);
+      padding: 15px 32px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 12px;
+    "
+  >
+    🎁Bé click vào đây ạ
+  </button>
+</div>
+    <footer class="bg-sage-dark py-8 text-center text-white">
+        <p class="font-bold text-lg">Happy Our First Anniversary - I have decorated some websites for you 🌲🧸🐼💖</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. DATA ẢNH
+        const stories = {
+            'img1': { src: './anh1.jpg', title: 'Tin nhắn đầu tiên', desc: 'Cuộc trò chuyện đầu tiên của chúng ta, anh kb với em và em chủ động ib anhh' },
+            'img2': { src: './anh2.jpg', title: 'Meomeo ko mún rời xa c3', desc: 'Meomeo tâm sự về hông muốn rời xa c3 và rời xa ANH' },
+            'img3': { src: './anh3.jpg', title: 'Meomeo tâm sự về abe', desc: 'Meomeo tâm sự cho abe về suy nghĩ của ebe' },
+            'img4': { src: './anh4.jpg', title: 'Bữa mình hẹn nhưng ko gặp đc nhau lúc anh đi HOLA', desc: 'Meomeo tâm sự lúc chúng mik ko gặp nhau được ở HOLA' },
+            'img5': { src: './anh5.jpg', title: 'Cãi nhau', desc: 'Hạnh phúc là vậy, nhưng đôi khi chúng mình đã có 1 cuộc cãi nhau khá căng thẳng, anh xin lỗi ạ!' },
+            'img6': { src: './anh6.jpg', title: 'Ebe&Anh SAT&IELTS', desc: 'Ebe tối ấy hoá thân thành cô giáo giúp anh luyện speaking ở mixue!!! Thật sự bít ơn embe ạ'}
+        };
+
+        window.openGallery = function(id) {
+            const modal = document.getElementById('imageModal');
+            const data = stories[id];
+            if(data) {
+                document.getElementById('modalImg').src = data.src;
+                document.getElementById('modalTitle').innerText = data.title;
+                document.getElementById('modalDesc').innerText = data.desc;
+                modal.style.display = 'flex';
+            }
+        };
+
+        window.closeGallery = function(e) {
+            if (!e || !e.target) return;
+            if (e.target.id === 'imageModal') {
+                document.getElementById('imageModal').style.display = 'none';
+            }
+        };
+
+        // 2. CANVAS TUYẾT RƠI (Trong khung cây)
+        (function(){
+            const canvas = document.getElementById('snowCanvas');
+            if(!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let W = 0, H = 0;
+            
+            function resize() {
+                if(canvas.parentElement) {
+                    W = canvas.width = canvas.parentElement.clientWidth;
+                    H = canvas.height = canvas.parentElement.clientHeight;
+                }
+            }
+            window.addEventListener('resize', resize);
+            setTimeout(resize, 100);
+
+            const flakes = [];
+            const FLK = 100;
+            for(let i=0; i<FLK; i++) {
+                flakes.push({
+                    x: Math.random() * 2000, y: Math.random() * 1000,
+                    r: Math.random() * 3 + 1, v: Math.random() * 0.5 + 0.2,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+
+            function drawSnow() {
+                ctx.clearRect(0, 0, W, H);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+                ctx.beginPath();
+                for(let f of flakes) {
+                    f.y += f.v;
+                    f.x += Math.sin(f.phase += 0.01);
+                    if(f.y > H) { f.y = -10; f.x = Math.random() * W; }
+                    ctx.moveTo(f.x, f.y);
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                }
+                ctx.fill();
+                requestAnimationFrame(drawSnow);
+            }
+            drawSnow();
+        })();
+
+        // 3. TUYẾT RƠI TOÀN MÀN HÌNH (GLOBAL)
+        (function(){
+            function createSnowflake() {
+                const snow = document.createElement('div');
+                snow.classList.add('snowflake');
+                snow.innerHTML = '❄';
+                snow.style.left = Math.random() * 100 + "vw";
+                snow.style.animationDuration = Math.random() * 3 + 5 + "s"; // Rơi chậm 5-8s
+                snow.style.opacity = Math.random();
+                snow.style.fontSize = Math.random() * 10 + 15 + "px"; // 15-25px
+                document.body.appendChild(snow);
+                setTimeout(() => { snow.remove(); }, 8000); // Xóa sau 8s
+            }
+            setInterval(createSnowflake, 300); // Tạo mới mỗi 300ms
+        })();
+
+        // 4. ĐẾM NGÀY LIVE (Từ 25/12/2024)
+        (function(){
+            // Mốc: 25/12/2024
+            const startDate = new Date(2024, 11, 25); 
+            function updateTimer() {
+                const now = new Date();
+                const diff = now - startDate; 
+                
+                if (diff < 0) {
+                     const dEl = document.getElementById("days");
+                     if(dEl) {
+                        dEl.innerText = "0";
+                        document.getElementById("hours").innerText = "0";
+                        document.getElementById("minutes").innerText = "0";
+                        document.getElementById("seconds").innerText = "0";
+                     }
+                     return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / (1000 * 60)) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+                
+                const dEl = document.getElementById("days");
+                if(dEl) {
+                    dEl.innerText = days;
+                    document.getElementById("hours").innerText = hours;
+                    document.getElementById("minutes").innerText = minutes;
+                    document.getElementById("seconds").innerText = seconds;
+                }
+            }
+            setInterval(updateTimer, 1000);
+            updateTimer();
+        })();
+
+        // 5. NHẠC
+        (function(){
+            const musicBtn = document.getElementById('musicBtn');
+            const bgMusic = document.getElementById('bgMusic');
+            if(musicBtn && bgMusic) {
+                let isPlaying = false;
+                musicBtn.addEventListener('click', () => {
+                    if (isPlaying) {
+                        bgMusic.pause();
+                        musicBtn.classList.remove('animate-spin');
+                    } else {
+                        bgMusic.play();
+                        musicBtn.classList.add('animate-spin');
+                    }
+                    isPlaying = !isPlaying;
+                });
+            }
+        })();
+        
+        window.addEventListener('scroll', () => {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                if (revealtop < windowheight - 150) reveals[i].classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
